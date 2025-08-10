@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade PowerPoint</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/atividade04.css">
+    <style>
+        .feedback {
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .certo {
+            color: green;
+        }
+
+        .errado {
+            color: red;
+        }
+
+        #resultado-final {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+        }
+
+        #resultado-final.certo {
+            font-size: 20px;
+            color: #006400;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-atividades">
+        <div class="header-content">
+            <img src="img word/Atronauta02.png" alt="Sonic" class="astronauta-img">
+            <div class="texto-header-atividades">
+                <h1>Continuação das atividades</h1>
+                <p>Vamos testar seu conhecimento!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-atividades">
+        <div class="card-atividades">
+            <h2>Questões de 21 a 25</h2>
+
+            <div class="questoes">
+
+                <!-- Questão 6 -->
+                <h3>21) Qual programa usamos para criar apresentações com slides?</h3>
+                <label><input type="radio" name="q6" onclick="verificarResposta(this, 'powerpoint', 'f6')" value="excel"> 📊 Excel</label><br>
+                <label><input type="radio" name="q6" onclick="verificarResposta(this, 'powerpoint', 'f6')" value="powerpoint"> 📽️ PowerPoint</label><br>
+                <div id="f6" class="feedback"></div>
+
+                <!-- Questão 7 -->
+                <h3>22) Qual botão usamos para passar para o próximo slide?</h3>
+                <label><input type="radio" name="q7" onclick="verificarResposta(this, 'avancar', 'f7')" value="avancar"> ⏩ Avançar</label><br>
+                <label><input type="radio" name="q7" onclick="verificarResposta(this, 'avancar', 'f7')" value="salvar"> 💾 Salvar</label><br>
+                <div id="f7" class="feedback"></div>
+
+                <!-- Questão 8 -->
+                <h3>23) O que podemos inserir em um slide?</h3>
+                <label><input type="radio" name="q8" onclick="verificarResposta(this, 'todas', 'f8')" value="todas"> 🖼️ Todas as alternativas</label><br>
+                <label><input type="radio" name="q8" onclick="verificarResposta(this, 'todas', 'f8')" value="apenas_texto"> 🔤 Apenas texto</label><br>
+                <div id="f8" class="feedback"></div>
+
+                <!-- Questão 9 (alterada) -->
+                <h3>24) Para passar os slides durante a apresentação, qual tecla é usada?</h3>
+                <label><input type="radio" name="q9" onclick="verificarResposta(this, 'direita', 'f9')" value="esquerda"> ⬅️ Seta para Esquerda</label><br>
+                <label><input type="radio" name="q9" onclick="verificarResposta(this, 'direita', 'f9')" value="direita"> ➡️ Seta para Direita</label><br>
+                <div id="f9" class="feedback"></div>
+
+                <!-- Questão 10 -->
+                <h3>25) Qual botão usamos para iniciar a apresentação de slides?</h3>
+                <label><input type="radio" name="q10" onclick="verificarResposta(this, 'apresentacao', 'f10')" value="apresentacao"> ▶️ Apresentação de Slides</label><br>
+                <label><input type="radio" name="q10" onclick="verificarResposta(this, 'apresentacao', 'f10')" value="inserir"> ➕ Inserir</label><br>
+                <div id="f10" class="feedback"></div>
+
+            </div>
+
+            <!-- Resultado final -->
+            <div id="resultado-final" class="feedback" style="display: none;"></div>
+
+            <!-- Botões -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="atividade03.html" class="botao-voltar" style="margin-right: 20px;">⬅ Voltar</a>
+                <a href="finalizado.html" class="botao-voltar">➡ Continuar</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let respostasCorretas = {
+            q6: 'powerpoint',
+            q7: 'avancar',
+            q8: 'todas',
+            q9: 'direita',
+            q10: 'apresentacao'
+        };
+
+        let acertos = {
+            q6: false,
+            q7: false,
+            q8: false,
+            q9: false,
+            q10: false
+        };
+
+        function verificarResposta(input, correta, feedbackId) {
+            const valor = input.value;
+            const nome = input.name;
+            const feedback = document.getElementById(feedbackId);
+
+            if (valor === correta) {
+                feedback.innerHTML = "✅ <span class='certo'>Resposta correta!</span>";
+                acertos[nome] = true;
+            } else {
+                feedback.innerHTML = "❌ <span class='errado'>Resposta incorreta.</span>";
+                acertos[nome] = false;
+            }
+
+            verificarConclusao();
+        }
+
+        function verificarConclusao() {
+            const total = Object.keys(acertos).length;
+            const corretas = Object.values(acertos).filter(c => c).length;
+            const percentual = Math.round((corretas / total) * 100);
+            const resultado = document.getElementById("resultado-final");
+
+            if (corretas === total) {
+                resultado.innerHTML = `🎉 <strong>Atividade concluída com sucesso!</strong><br>Você acertou ${corretas} de ${total} (${percentual}%)!`;
+                resultado.classList.add("certo");
+            } else {
+                resultado.innerHTML = `📊 Você acertou ${corretas} de ${total} (${percentual}%). Continue tentando!`;
+                resultado.classList.remove("certo");
+            }
+
+            resultado.style.display = "block";
+        }
+    </script>
+</body>
+</html>

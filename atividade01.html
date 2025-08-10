@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Continuação das Atividades</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/atividade01.css">
+    <style>
+        .feedback {
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .certo {
+            color: green;
+        }
+
+        .errado {
+            color: red;
+        }
+
+        #resultado-final {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+        }
+
+        #resultado-final.certo {
+            font-size: 20px;
+            color: #006400;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-atividades">
+        <div class="header-content">
+            <img src="img monitor/Irmãos.png" alt="Astronauta" class="astronauta-img">
+            <div class="texto-header-atividades">
+                <h1>Continuação das Atividades</h1>
+                <p>Vamos continuar aprendendo!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-atividades">
+        <div class="card-atividades">
+            <h2>Questões 1 a 5</h2>
+
+            <div class="questoes">
+
+                <!-- Questão 1 -->
+                <h3>1) A caixa de som é um dispositivo de entrada ou saída?</h3>
+                <label><input type="radio" name="q1" onclick="verificarResposta(this, 'saida', 'f1')" value="entrada"> 🔌 ENTRADA</label><br>
+                <label><input type="radio" name="q1" onclick="verificarResposta(this, 'saida', 'f1')" value="saida"> 🔊 SAÍDA</label><br>
+                <div id="f1" class="feedback"></div>
+
+                <!-- Questão 2 -->
+                <h3>2) O monitor é um dispositivo de entrada ou saída?</h3>
+                <label><input type="radio" name="q2" onclick="verificarResposta(this, 'saida', 'f2')" value="entrada"> 🔌 ENTRADA</label><br>
+                <label><input type="radio" name="q2" onclick="verificarResposta(this, 'saida', 'f2')" value="saida"> 🔊 SAÍDA</label><br>
+                <div id="f2" class="feedback"></div>
+
+                <!-- Questão 3 -->
+                <h3>3) O teclado é um dispositivo de entrada ou saída?</h3>
+                <label><input type="radio" name="q3" onclick="verificarResposta(this, 'entrada', 'f3')" value="entrada"> 🔌 ENTRADA</label><br>
+                <label><input type="radio" name="q3" onclick="verificarResposta(this, 'entrada', 'f3')" value="saida"> 🔊 SAÍDA</label><br>
+                <div id="f3" class="feedback"></div>
+
+                <!-- Questão 4 -->
+                <h3>4) O mouse é um dispositivo de entrada ou saída?</h3>
+                <label><input type="radio" name="q4" onclick="verificarResposta(this, 'entrada', 'f4')" value="entrada"> 🔌 ENTRADA</label><br>
+                <label><input type="radio" name="q4" onclick="verificarResposta(this, 'entrada', 'f4')" value="saida"> 🔊 SAÍDA</label><br>
+                <div id="f4" class="feedback"></div>
+
+                <!-- Questão 5 -->
+                <h3>5) A impressora é um dispositivo de entrada ou saída?</h3>
+                <label><input type="radio" name="q5" onclick="verificarResposta(this, 'saida', 'f5')" value="entrada"> 🔌 ENTRADA</label><br>
+                <label><input type="radio" name="q5" onclick="verificarResposta(this, 'saida', 'f5')" value="saida"> 🔊 SAÍDA</label><br>
+                <div id="f5" class="feedback"></div>
+
+            </div>
+  <!-- Resultado final -->
+  <div id="resultado-final" class="feedback" style="display: none;"></div>
+
+  <!-- Botões -->
+  <div style="text-align: center; margin-top: 40px;">
+      <a href="atividades.html" class="botao-voltar" style="margin-right: 20px;">⬅ Voltar</a>
+      <a href="atividade02.html" class="botao-voltar">➡ Continuar</a>
+  </div>
+    </main>
+
+    <!-- SCRIPT -->
+    <script>
+        let respostasCorretas = {
+            q1: 'saida',  // caixa de som -> saída
+            q2: 'saida',  // monitor -> saída
+            q3: 'entrada', // teclado -> entrada
+            q4: 'entrada', // mouse -> entrada
+            q5: 'saida'   // impressora -> saída
+        };
+
+        let acertos = {
+            q1: false,
+            q2: false,
+            q3: false,
+            q4: false,
+            q5: false
+        };
+
+        function verificarResposta(input, correta, feedbackId) {
+            const valor = input.value;
+            const nome = input.name;
+            const feedback = document.getElementById(feedbackId);
+
+            if (valor === correta) {
+                feedback.innerHTML = "✅ <span class='certo'>Resposta correta!</span>";
+                acertos[nome] = true;
+            } else {
+                feedback.innerHTML = "❌ <span class='errado'>Resposta incorreta.</span>";
+                acertos[nome] = false;
+            }
+
+            verificarConclusao();
+        }
+
+        function verificarConclusao() {
+            const total = Object.keys(acertos).length;
+            const corretas = Object.values(acertos).filter(c => c).length;
+            const percentual = Math.round((corretas / total) * 100);
+            const resultado = document.getElementById("resultado-final");
+
+            if (corretas === total) {
+                resultado.innerHTML = `🎉 <strong>Atividade concluída com sucesso!</strong><br>Você acertou ${corretas} de ${total} (${percentual}%)!`;
+                resultado.classList.add("certo");
+            } else {
+                resultado.innerHTML = `📊 Você acertou ${corretas} de ${total} (${percentual}%). Continue tentando!`;
+                resultado.classList.remove("certo");
+            }
+
+            resultado.style.display = "block";
+        }
+    </script>
+</body>
+</html>

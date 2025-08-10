@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Como usar o Microsoft Word</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/excel.css">
+</head>
+<body>
+    <header class="header-excel">
+        <div class="header-content">
+            <img src="img excel/Dino.png" alt="Astronauta" class="astronauta-img">
+            <div class="texto-header-word">
+                <h1>Bem-vindo ao Excel</h1>
+                <p>Aprenda a criar seus documentos de forma simples e prática!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-excel">
+        <div class="card-excel">
+            <h2>Como criar uma planilha no Microsoft Excel</h2>
+            <p class="explicacao" style="text-align: justify;">
+    <strong>    Olá, pequenos exploradores!  Eu sou o Professor Rex🦖</strong>
+                No meu tempo, a gente usava pedras pra contar, mas hoje temos uma coisa muito mais legal:
+                O Excel tem um monte de quadradinhos mágicos onde você pode colocar números, palavras e até inventar joguinhos com pontos! 
+                Você aprende a somar, comparar, montar tabelas coloridas e deixar tudo bem organizado!
+           <strong>  Abaixo está sua primeira lição, aventureiro: 📝</strong>
+            </p>
+
+            <!-- Primeiro carrossel -->
+            <div class="carrossel-container">
+                <button class="carrossel-btn esquerda" onclick="mudarImagem(-1)">&#10094;</button>
+                <img id="imagem-carrossel" src="" alt="Ferramentas principais do Excel" class="imagem-tutorial">
+                <button class="carrossel-btn direita" onclick="mudarImagem(1)">&#10095;</button>
+            </div>
+
+            <!-- Mensagem intermediária divertida -->
+            <p class="explicacao" style="margin-top: 30px; text-align: justify;">
+                <h2>Exercícios em sala de aula </h2>
+                 Autobots, ativem seus sistemas! É hora de transformar conhecimento em poder!
+                 Preparem-se para enfrentar o desafio e dominar essa missão com a força de um verdadeiro guerreiro Cybertroniano. 
+            <strong>  Vamos lá! Hora do aprendizado!⚙️🤖🔥</strong>
+            </p>
+
+            <!-- Segundo carrossel -->
+            <div class="carrossel-container">
+                <button class="carrossel-btn esquerda" onclick="mudarImagemExtra(-1)">&#10094;</button>
+                <img id="imagem-carrossel-extra" src="" alt="Mais ferramentas do Excel" class="imagem-tutorial">
+                <button class="carrossel-btn direita" onclick="mudarImagemExtra(1)">&#10095;</button>
+            </div>
+        </div>
+
+        <a href="index.html" class="botao-voltar">⬅ Voltar ao menu</a>
+    </main>
+
+    <script>
+        // Primeiro carrossel
+        const imagens = [
+            "img excel/Pag01.jpg",
+            "img excel/Pag02.jpg",
+            "img excel/Pag03.jpg",
+            "img excel/Pag04.jpg",
+            "img excel/Pag05.jpg",
+            "img excel/Pag06.jpg",
+            "img excel/Pag07.jpg",
+            "img excel/Pag08.jpg",
+            "img excel/Pag09.jpg",
+            "img excel/Pag10.jpg",
+            "img excel/Pag11.jpg",
+            "img excel/Pag12.jpg",
+            "img excel/Pag13.jpg"
+        ];
+
+        let indiceAtual = 0;
+        const imagemCarrossel = document.getElementById("imagem-carrossel");
+        imagemCarrossel.src = imagens[indiceAtual];
+
+        function mudarImagem(direcao) {
+            indiceAtual += direcao;
+            if (indiceAtual < 0) {
+                indiceAtual = imagens.length - 1;
+            } else if (indiceAtual >= imagens.length) {
+                indiceAtual = 0;
+            }
+            imagemCarrossel.src = imagens[indiceAtual];
+        }
+
+        // Segundo carrossel
+        const imagensExtra = [
+            "img excel/1.jpg",
+            "img excel/2.jpg",
+            "img excel/3.jpg",
+            "img excel/4.jpg",
+            "img excel/5.jpg",
+            "img excel/6.jpg",
+            "img excel/7.jpg",
+            "img excel/8.jpg",
+            "img excel/9.jpg",
+            "img excel/10.jpg"
+
+        ];
+
+        let indiceExtra = 0;
+        const imagemCarrosselExtra = document.getElementById("imagem-carrossel-extra");
+        imagemCarrosselExtra.src = imagensExtra[indiceExtra];
+
+        function mudarImagemExtra(direcao) {
+            indiceExtra += direcao;
+            if (indiceExtra < 0) {
+                indiceExtra = imagensExtra.length - 1;
+            } else if (indiceExtra >= imagensExtra.length) {
+                indiceExtra = 0;
+            }
+            imagemCarrosselExtra.src = imagensExtra[indiceExtra];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Curso Básico de Informática</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <style>
+        /* Estilo para a letra que aparecerá */
+        .letra {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 30px;
+            color: red;
+        }
+        .peca {
+            cursor: pointer; /* mostra que é clicável */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="texto-header">
+                <h1>Curso Básico de Informática</h1>
+                <p>Aprenda a usar o computador e a internet do jeito certo!</p>
+            </div>
+            <div class="imagem-header">
+                <img src="img menu/Img1.jpg" alt="Computador">
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Sobre -->
+    <section id="sobre">
+        <h2>Ferramentas Office</h2>
+        <div class="grade-pecas">
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'W', 'word.html')">
+                <img src="img menu/word.jpg" alt="Microsoft Word">
+                <h3>Microsoft Word</h3>
+                <p>Programa para criação e edição de documentos de texto.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'E', 'excel.html')">
+                <img src="img menu/Excel.png" alt="Microsoft Excel">
+                <h3>Microsoft Excel</h3>
+                <p>Ferramenta para criação de planilhas e análises de dados.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'P', 'powerpoint.html')">
+                <img src="img menu/PowerPoit.png" alt="Microsoft PowerPoint">                <h3>Microsoft PowerPoint</h3>
+                <p>Programa para criação de apresentações de slides.</p>
+                <span class="letra"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Peças do Computador -->
+    <section id="pecas">
+        <h2>Dispositivo de Entrada</h2>
+        <div class="grade-pecas">
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'M', 'monitor.html')">
+                <img src="img menu/monitor.jpg" alt="Monitor">
+                <h3>Monitor</h3>
+                <p>Exibe as informações e imagens geradas pelo computador.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'T', 'teclado.html')">
+                <img src="img menu/teclado.jpeg" alt="Teclado">
+                <h3>Teclado</h3>
+                <p>Usado para digitar letras, números e comandos.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'S', 'mouse.html')">
+                <img src="img menu/mouse.jpg" alt="Mouse">
+                <h3>Mouse</h3>
+                <p>Permite mover o cursor e clicar em ícones na tela.</p>
+                <span class="letra"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova Seção: Dispositivos de Saída -->
+    <section id="saida">
+        <h2>Dispositivos de saída</h2>
+        <div class="grade-pecas">
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'C', 'caixa.html')">
+                <img src="img menu/som.jpg" alt="Caixa de Som">
+                <h3>Caixa de Som</h3>
+                <p>Dispositivo que emite sons e áudios do computador.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'I', 'impressora.html')">
+                <img src="img menu/impressora.jpg" alt="Impressora">
+                <h3>Impressora</h3>
+                <p>Dispositivo que imprime documentos e imagens do computador.</p>
+                <span class="letra"></span>
+            </div>
+            <div class="peca" onclick="mostrarLetraERedirecionar(this, 'P', 'projetor.html')">
+                <img src="img menu/projetor.jpg" alt="Projetor">
+                <h3>Projetor</h3>
+                <p>Exibe as imagens do computador em uma tela ou parede.</p>
+                <span class="letra"></span>
+            </div>
+        </div>
+    </section>
+
+  <!-- Seção Atividades -->
+<section id="atividades">
+    <h2>Atividades</h2>
+    <div class="grade-pecas">
+        <div class="peca" onclick="mostrarLetraERedirecionar(this, 'A', 'atividades.html')">
+            <img src="img atividades/Centro.jpeg" alt="Atividades">
+            <h3>Atividades</h3>
+            <p>Pratique seus conhecimentos com exercícios e testes.</p>
+            <span class="letra"></span>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        &copy; 2025 - Curso de Informática para Iniciantes 💻
+    </footer>
+
+    <script>
+        function mostrarLetraERedirecionar(elemento, letra, url) {
+            const spanLetra = elemento.querySelector('.letra');
+            spanLetra.textContent = letra;
+
+            elemento.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

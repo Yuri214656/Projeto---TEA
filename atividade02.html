@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade 2 - Word e Excel</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/atividade02.css">
+    <style>
+        .feedback {
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .certo {
+            color: green;
+        }
+
+        .errado {
+            color: red;
+        }
+
+        #resultado-final {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 18px;
+        }
+
+        #resultado-final.certo {
+            font-size: 20px;
+            color: #006400;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-atividades">
+        <div class="header-content">
+            <img src="img word/Astronauta01.png" alt="Sonic" class="astronauta-img">
+            <div class="texto-header-atividades">
+                <h1>Continuação das atividades</h1>
+                <p>Vamos testar seu conhecimento!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-atividades">
+        <div class="card-atividades">
+            <h2>Questões de 6 a 10</h2>
+
+            <div class="questoes">
+
+                <!-- Questão 1 -->
+                <h3>6) Qual programa usamos para digitar textos no computador?</h3>
+                <label><input type="radio" name="q1" onclick="verificarResposta(this, 'word', 'f1')" value="excel"> 📊 Excel</label><br>
+                <label><input type="radio" name="q1" onclick="verificarResposta(this, 'word', 'f1')" value="word"> 📝 Word</label><br>
+                <div id="f1" class="feedback"></div>
+
+                <!-- Questão 2 -->
+                <h3>7) No Word, qual botão usamos para deixar o texto em itálico?</h3>
+                <label><input type="radio" name="q2" onclick="verificarResposta(this, 'i', 'f2')" value="b"> 🅱️ Negrito</label><br>
+                <label><input type="radio" name="q2" onclick="verificarResposta(this, 'i', 'f2')" value="i"> 🔠 Itálico</label><br>
+                <div id="f2" class="feedback"></div>
+
+                <!-- Questão 3 -->
+                <h3>8) Para aumentar o tamanho da letra no Word, usamos qual botão?</h3>
+                <label><input type="radio" name="q3" onclick="verificarResposta(this, 'aumentar', 'f3')" value="aumentar"> 🔼 Aumentar fonte</label><br>
+                <label><input type="radio" name="q3" onclick="verificarResposta(this, 'aumentar', 'f3')" value="diminuir"> 🔽 Diminuir fonte</label><br>
+                <div id="f3" class="feedback"></div>
+
+                <!-- Questão 4 -->
+                <h3>9) No Word, para mudar a cor da letra usamos qual botão?</h3>
+                <label><input type="radio" name="q4" onclick="verificarResposta(this, 'cor', 'f4')" value="cor"> 🎨 Cor da fonte</label><br>
+                <label><input type="radio" name="q4" onclick="verificarResposta(this, 'cor', 'f4')" value="negrito"> 🅱️ Negrito</label><br>
+                <div id="f4" class="feedback"></div>
+
+                <!-- Questão 5 -->
+                <h3>10) Qual botão usamos para centralizar o texto no Word?</h3>
+                <label><input type="radio" name="q5" onclick="verificarResposta(this, 'centralizar', 'f5')" value="centralizar"> 📍 Centralizar</label><br>
+                <label><input type="radio" name="q5" onclick="verificarResposta(this, 'centralizar', 'f5')" value="esquerda"> ↖️ Alinhar à esquerda</label><br>
+                <div id="f5" class="feedback"></div>
+            </div>
+
+            <!-- Resultado final -->
+            <div id="resultado-final" class="feedback" style="display: none;"></div>
+
+            <!-- Botões -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="atividade01.html" class="botao-voltar" style="margin-right: 20px;">⬅ Voltar</a>
+                <a href="atividade03.html" class="botao-voltar">➡ Continuar</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let respostasCorretas = {
+            q1: 'word',
+            q2: 'i',
+            q3: 'aumentar',
+            q4: 'cor',
+            q5: 'centralizar'
+        };
+
+        let acertos = {
+            q1: false,
+            q2: false,
+            q3: false,
+            q4: false,
+            q5: false
+        };
+
+        function verificarResposta(input, correta, feedbackId) {
+            const valor = input.value;
+            const nome = input.name;
+            const feedback = document.getElementById(feedbackId);
+
+            if (valor === correta) {
+                feedback.innerHTML = "✅ <span class='certo'>Resposta correta!</span>";
+                acertos[nome] = true;
+            } else {
+                feedback.innerHTML = "❌ <span class='errado'>Resposta incorreta.</span>";
+                acertos[nome] = false;
+            }
+
+            verificarConclusao();
+        }
+
+        function verificarConclusao() {
+            const total = Object.keys(acertos).length;
+            const corretas = Object.values(acertos).filter(c => c).length;
+            const percentual = Math.round((corretas / total) * 100);
+            const resultado = document.getElementById("resultado-final");
+
+            if (corretas === total) {
+                resultado.innerHTML = "🎉 <strong>Atividade concluída com sucesso!</strong><br>Você acertou " + corretas + " de " + total + " (" + percentual + "%)!";
+                resultado.classList.add("certo");
+            } else {
+                resultado.innerHTML = "📊 Você acertou " + corretas + " de " + total + " (" + percentual + "%). Continue tentando!";
+                resultado.classList.remove("certo");
+            }
+
+            resultado.style.display = "block";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Como usar o Microsoft PowerPoint</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/powerpoint.css">
+</head>
+<body>
+    <header class="header-powerpoint">
+        <div class="header-content">
+            <img src="img word/Atronauta02.png" alt="Astronauta" class="astronauta-img">
+            <div class="texto-header-powerpoint">
+                <h1>Bem-vindo ao Microsoft PowerPoint</h1>
+                <p>Aprenda a criar seus documentos de forma simples e prática!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-powerpoint">
+        <div class="card-powerpoint">
+            <h2>Como criar um documento no Microsoft PowerPoint</h2>
+            <p class="explicacao" style="text-align: justify;">
+                O Microsoft PowerPoint é como uma nave de apresentações espaciais! 
+                Com ele, você pode criar slides incríveis para mostrar ideias, contar histórias ou apresentar trabalhos da escola estelar.
+                Dá pra colocar imagens, escolher letras de outro planeta, adicionar efeitos, animações e deixar tudo com a sua cara!
+                Com o PowerPoint, cada slide vira uma missão no universo da criatividade!
+      <strong>  Abaixo estará sua primeira jornada. 🌟🚀</strong>
+            </p>
+
+            <!-- Primeiro carrossel -->
+            <div class="carrossel-container">
+                <button class="carrossel-btn esquerda" onclick="mudarImagem(-1)">&#10094;</button>
+                <img id="imagem-carrossel" src="" alt="Ferramentas principais do PowerPoint" class="imagem-tutorial">
+                <button class="carrossel-btn direita" onclick="mudarImagem(1)">&#10095;</button>
+            </div>
+
+            <!-- Mensagem intermediária divertida -->
+            <p class="explicacao" style="margin-top: 30px; text-align: justify;">
+                <h2>Exercícios em sala de aula</h2>
+                Ei, você aí! Pronto pra mais uma aventura?
+                Sou eu, Sonic! E hoje, a missão é dominar o PowerPoint com estilo e velocidade!
+                Use sua criatividade, corra pelos slides e mostre que você manda bem não só nas corridas, mas também no conhecimento!
+       <strong> Vamos nessa! A linha de chegada é o aprendizado! 🏁🦔💙 </strong>
+            </p>
+
+            <!-- Segundo carrossel -->
+            <div class="carrossel-container">
+                <button class="carrossel-btn esquerda" onclick="mudarImagemExtra(-1)">&#10094;</button>
+                <img id="imagem-carrossel-extra" src="" alt="Mais ferramentas do PowerPoint" class="imagem-tutorial">
+                <button class="carrossel-btn direita" onclick="mudarImagemExtra(1)">&#10095;</button>
+            </div>
+        </div>
+
+        <a href="index.html" class="botao-voltar">⬅ Voltar ao menu</a>
+    </main>
+
+    <script>
+        // Primeiro carrossel
+        const imagens = [
+            "img powerpoint/Pag01.jpg",
+            "img powerpoint/Pag02.jpg",
+            "img powerpoint/Pag03.jpg",
+            "img powerpoint/Pag04.jpg",
+            "img powerpoint/Pag05.jpg",
+            "img powerpoint/Pag06.jpg",
+            "img powerpoint/Pag07.jpg",
+            "img powerpoint/Pag08.jpg",
+            "img powerpoint/Pag09.jpg",
+            "img powerpoint/Pag10.jpg"
+        ];
+
+        let indiceAtual = 0;
+        const imagemCarrossel = document.getElementById("imagem-carrossel");
+        imagemCarrossel.src = imagens[indiceAtual];
+
+        function mudarImagem(direcao) {
+            indiceAtual += direcao;
+            if (indiceAtual < 0) {
+                indiceAtual = imagens.length - 1;
+            } else if (indiceAtual >= imagens.length) {
+                indiceAtual = 0;
+            }
+            imagemCarrossel.src = imagens[indiceAtual];
+        }
+
+        // Segundo carrossel
+        const imagensExtra = [
+            "img powerpoint/1.jpg",
+            "img powerpoint/2.jpg",
+            "img powerpoint/3.jpg",
+            "img powerpoint/4.jpg"
+            // Adicione mais imagens extras aqui, se desejar
+        ];
+
+        let indiceExtra = 0;
+        const imagemCarrosselExtra = document.getElementById("imagem-carrossel-extra");
+        imagemCarrosselExtra.src = imagensExtra[indiceExtra];
+
+        function mudarImagemExtra(direcao) {
+            indiceExtra += direcao;
+            if (indiceExtra < 0) {
+                indiceExtra = imagensExtra.length - 1;
+            } else if (indiceExtra >= imagensExtra.length) {
+                indiceExtra = 0;
+            }
+            imagemCarrosselExtra.src = imagensExtra[indiceExtra];
+        }
+    </script>
+</body>
+</html>

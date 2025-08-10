@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Como usar o Microsoft Word</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/monitor.css">
+</head>
+<body>
+    <header class="header-monitor">
+        <div class="header-content">
+            <img src="img monitor/Mario.png" alt="Astronauta" class="astronauta-img">
+            <div class="texto-header-monitor">
+                <h1>Bem-vindo ao Monitor</h1>
+                <p>Aprenda de forma simples e prática!</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-monitor">
+        <div class="card-monitor">
+            <h2>Explicando o que é um monitor</h2>
+            <p class="explicacao" style="text-align: justify;">
+              <strong>Mamma mia! Olá amiguinhos, eu sou o Mario!</strong>
+                Sabe aquela tela onde você vê tudo acontecendo no seu computador? Isso aí é o monitor!
+                É como a janela mágica que mostra todas as aventuras, jogos, desenhos e trabalhos que você faz. 
+                Sem ele, você não conseguiria ver nada! O monitor é onde as cores, as imagens e as palavras aparecem para você jogar, aprender e se divertir.
+                Então, cuide bem do seu monitor, porque é ele que mostra o mundo digital para você! <strong>Vamos lá, pessoal, hora de jogar:</strong>
+
+
+            </p>
+
+            <!-- Carrossel único com todas as imagens -->
+            <div class="carrossel-container">
+                <button class="carrossel-btn esquerda" onclick="mudarImagem(-1)">&#10094;</button>
+                <img id="imagem-carrossel" src="" alt="Ferramentas principais do Word" class="imagem-tutorial">
+                <button class="carrossel-btn direita" onclick="mudarImagem(1)">&#10095;</button>
+            </div>
+        </div>
+
+        <a href="index.html" class="botao-voltar">⬅ Voltar ao menu</a>
+    </main>
+
+    <script>
+        const imagens = [
+            "img monitor/Pag01.jpg",
+            "img monitor/Pag02.jpg",
+            "img monitor/Pag03.jpg"   // Agora é a primeira imagem do carrossel
+        ];
+
+        let indiceAtual = 0;
+
+        const imagemCarrossel = document.getElementById("imagem-carrossel");
+        imagemCarrossel.src = imagens[indiceAtual]; // Define a primeira imagem
+
+        function mudarImagem(direcao) {
+            indiceAtual += direcao;
+            if (indiceAtual < 0) {
+                indiceAtual = imagens.length - 1;
+            } else if (indiceAtual >= imagens.length) {
+                indiceAtual = 0;
+            }
+            imagemCarrossel.src = imagens[indiceAtual];
+        }
+    </script>
+</body>
+</html>

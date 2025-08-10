@@ -1,0 +1,143 @@
+/* Fundo e fonte */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* Cabeçalho azul */
+.header-powerpoint {
+    background-color: #800980;
+    color: white;
+    padding: 30px 20px;
+}
+
+/* Conteúdo do cabeçalho (imagem + texto) */
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Imagem do astronauta */
+.astronauta-img {
+    width: 120px;
+    height: auto;
+}
+
+/* Texto do cabeçalho */
+.texto-header-powerpoint h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.texto-header-powerpoint p {
+    font-size: 18px;
+    margin: 8px 0 0 0;
+}
+
+/* Área principal */
+.container-powerpoint {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Cartão branco com sombra */
+.card-powerpoint {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+/* Título do cartão */
+.card-powerpoint h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 28px;
+}
+
+/* Texto de explicação */
+.explicacao {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Imagem do tutorial */
+.imagem-tutorial {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Botão voltar */
+.botao-voltar {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background-color: #a70fa7;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.botao-voltar:hover {
+    background-color: #b911be;
+}
+
+
+/* Estilo do carrossel com botões sobre a imagem */
+.carrossel-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto 0 auto;
+}
+
+/* Imagem do carrossel */
+.carrossel-container .imagem-tutorial {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+/* Botões do carrossel sobre a imagem */
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(167, 15, 167, 0.8);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+    z-index: 2;
+}
+
+.carrossel-btn:hover {
+    background-color: rgba(163, 6, 184, 0.9);
+}
+
+/* Esquerda */
+.carrossel-btn.esquerda {
+    left: 10px;
+}
+
+/* Direita */
+.carrossel-btn.direita {
+    right: 10px;
+}
